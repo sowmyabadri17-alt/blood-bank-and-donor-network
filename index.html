@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Bank & Donor Network</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🩸 LifeDrop</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#stock">Blood Stock</a>
+        <a href="#register">Become a Donor</a>
+        <a href="#request">Emergency Request</a>
+        <a href="#responses">Responses</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Every Drop Can Save a Life</h1>
+    <p>Connect blood donors, blood banks and patients.
+       Be someone's reason to live.</p>
+    <a href="#request" class="btn">Request Blood Now</a>
+</section>
+
+<section class="stats">
+    <div class="stat-card">
+        <h2 id="totalDonors">0</h2>
+        <p>Registered Donors</p>
+    </div>
+    <div class="stat-card">
+        <h2 id="totalUnits">0</h2>
+        <p>Available Blood Units</p>
+    </div>
+    <div class="stat-card">
+        <h2 id="totalRequests">0</h2>
+        <p>Emergency Requests</p>
+    </div>
+</section>
+
+<section id="stock" class="section">
+    <h2>Blood Bank Stock</h2>
+    <p>Available blood units by blood group</p>
+    <div id="stockContainer" class="grid"></div>
+</section>
+
+<section id="register" class="section">
+    <h2>Become a Blood Donor</h2>
+    <form id="donorForm">
+        <input id="donorName" placeholder="Full Name" required>
+        <input id="donorAge" type="number" placeholder="Age" min="18" required>
+        <input id="donorPhone" type="tel" placeholder="Mobile Number" required>
+        <input id="donorEmail" type="email" placeholder="Email" required>
+
+        <select id="donorBlood" required>
+            <option value="">Select Blood Group</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option>
+            <option>O+</option><option>O-</option>
+        </select>
+
+        <input id="donorCity" placeholder="City / Location" required>
+        <label>Last Blood Donation Date</label>
+        <input id="lastDonation" type="date" required>
+
+        <button type="submit">Register as Donor</button>
+    </form>
+    <p id="donorMessage"></p>
+</section>
+
+<section id="request" class="section emergency">
+    <h2>Emergency Blood Request</h2>
+    <form id="requestForm">
+        <input id="patientName" placeholder="Patient Name" required>
+
+        <select id="requestBlood" required>
+            <option value="">Required Blood Group</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option>
+            <option>O+</option><option>O-</option>
+        </select>
+
+        <input id="units" type="number" min="1" placeholder="Required Units" required>
+        <input id="hospital" placeholder="Hospital Name" required>
+        <input id="requestCity" placeholder="City / Location" required>
+        <input id="contact" type="tel" placeholder="Contact Number" required>
+
+        <button type="submit">Send Emergency Request</button>
+    </form>
+    <p id="requestMessage"></p>
+</section>
+
+<section id="responses" class="section">
+    <h2>Emergency Requests & Donor Responses</h2>
+    <div id="requestContainer"></div>
+</section>
+
+<footer>
+    <p>© 2026 LifeDrop | Blood Bank & Donor Network</p>
+    <p>Donate Blood. Save Lives.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
